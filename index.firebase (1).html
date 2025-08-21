@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Costa Rica Reisschema 2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background: linear-gradient(135deg, #1a4d3a 0%, #2d5a3d 25%, #4a7c59 50%, #2d5a3d 75%, #1a4d3a 100%);
+            background-size: 400% 400%;
+            animation: jungleGradient 15s ease infinite;
+        }
+        
+        @keyframes jungleGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .travel-day { background: linear-gradient(135deg, #3B82F6, #1E40AF); }
+        .activity-day { background: linear-gradient(135deg, #10B981, #047857); }
+        .relax-day { background: linear-gradient(135deg, #F59E0B, #D97706); }
+        
+        .day-card {
+            transition: all 0.3s ease;
+            border-left: 6px solid transparent;
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        .day-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            background: rgba(255, 255, 255, 0.98);
+        }
+        
+        .travel-card { border-left-color: #3B82F6; }
+        .activity-card { border-left-color: #10B981; }
+        .relax-card { border-left-color: #F59E0B; }
+        
+        .notes-section {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease;
+        }
+        
+        .notes-section.expanded {
+            max-height: 600px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .icon-badge {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 18px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .jungle-leaf {
+            position: absolute;
+            opacity: 0.1;
+            pointer-events: none;
+            z-index: 0;
+        }
+        
+        .jungle-animal {
+            position: fixed;
+            font-size: 2rem;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 1;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .editable-field {
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            padding: 8px 12px;
+            min-height: 44px;
+            font-size: 14px;
+            transition: all 0.2s ease;
+            background: white;
+        }
+        
+        .editable-field:focus {
+            outline: none;
+            border-color: #3B82F6;
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+        
+        .editable-field:hover {
+            border-color: #9CA3AF;
+        }
+        
+        textarea.editable-field {
+            resize: vertical;
+            min-height: 80px;
+        }
+        
+        @media (max-width: 768px) {
+            .editable-field {
+                min-height: 48px;
+                padding: 8px 10px;
+                font-size: 16px;
+            }
+            
+            .notes-section.expanded {
+                max-height: 80vh;
+            }
+            
+            .day-card {
+                margin-bottom: 8px;
+                padding: 16px !important;
+            }
+            
+            .day-card .flex.items-center.justify-between {
+                flex-direction: column;
+                align-items: flex-start !important;
+                gap: 16px;
+            }
+            
+            .day-card .flex.items-center.gap-6 {
+                flex-direction: column;
+                align-items: flex-start !important;
+                gap: 12px;
+                width: 100%;
+            }
+            
+            .day-card .flex.gap-3 {
+                align-self: flex-end;
+                margin-top: -8px;
+            }
+            
+            .travel-day, .activity-day, .relax-day {
+                padding: 8px 16px !important;
+                font-size: 14px !important;
+                min-width: 80px;
+                text-align: center;
+            }
+            
+            .day-card input[placeholder="Dag titel"] {
+                font-size: 18px !important;
+                font-weight: 700 !important;
+                margin-bottom: 8px;
+            }
+            
+            .day-card input[placeholder="Beschrijving"] {
+                font-size: 14px !important;
+                color: #6B7280 !important;
+            }
+            
+            .jungle-header h1 {
+                font-size: 2.5rem !important;
+                line-height: 1.2;
+            }
+            
+            .jungle-header p {
+                font-size: 16px !important;
+            }
+            
+            .icon-badge {
+                width: 32px;
+                height: 32px;
+                font-size: 16px;
+            }
+            
+            .notes-section .grid {
+                grid-template-columns: 1fr !important;
+                gap: 20px;
+            }
+            
+            .stats-card {
+                padding: 20px !important;
+            }
+            
+            .stats-card .text-4xl {
+                font-size: 2.5rem !important;
+            }
+        }
+        
+        .jungle-header {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.9), rgba(4, 120, 87, 0.9));
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .stats-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body class="min-h-screen relative overflow-x-hidden">
+    <!-- Jungle Background Elements -->
+    <div class="jungle-leaf" style="top: 10%; left: 5%; font-size: 3rem;">🌿</div>
+    <div class="jungle-leaf" style="top: 20%; right: 10%; font-size: 2.5rem;">🍃</div>
+    <div class="jungle-leaf" style="top: 40%; left: 8%; font-size: 2rem;">🌱</div>
+    <div class="jungle-leaf" style="top: 60%; right: 5%; font-size: 3.5rem;">🌿</div>
+    <div class="jungle-leaf" style="top: 80%; left: 12%; font-size: 2rem;">🍃</div>
+    
+    <!-- Floating Animals -->
+    <div class="jungle-animal" style="top: 15%; right: 15%; animation-delay: 0s;">🦥</div>
+    <div class="jungle-animal" style="top: 45%; left: 10%; animation-delay: 2s;">🐆</div>
+    <div class="jungle-animal" style="top: 70%; right: 8%; animation-delay: 4s;">🦜</div>
+
+    <div class="container mx-auto px-4 py-8 max-w-6xl relative z-10">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <div class="jungle-header p-8 text-white mb-8">
+                <h1 class="text-5xl font-bold mb-4">🇨🇷 Costa Rica Jungle Avontuur 2025</h1>
+                <p class="text-xl opacity-90">25 september - 10 oktober 2025 • 16 dagen pura vida</p>
+                <div class="flex justify-center gap-4 mt-6 text-3xl">
+                    <span>🦥</span><span>🐆</span><span>🦜</span><span>🐢</span><span>🌿</span>
+                </div>
+            </div>
+            
+            <!-- Legend -->
+            <div class="flex justify-center gap-6 mt-8 flex-wrap">
+                <div class="flex items-center gap-2 bg-white bg-opacity-90 px-4 py-2 rounded-full">
+                    <div class="w-4 h-4 bg-blue-500 rounded"></div>
+                    <span class="text-sm font-medium text-gray-700">Reisdag</span>
+                </div>
+                <div class="flex items-center gap-2 bg-white bg-opacity-90 px-4 py-2 rounded-full">
+                    <div class="w-4 h-4 bg-green-500 rounded"></div>
+                    <span class="text-sm font-medium text-gray-700">Activiteit</span>
+                </div>
+                <div class="flex items-center gap-2 bg-white bg-opacity-90 px-4 py-2 rounded-full">
+                    <div class="w-4 h-4 bg-yellow-500 rounded"></div>
+                    <span class="text-sm font-medium text-gray-700">Relax</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timeline -->
+        <div class="space-y-6" id="timeline">
+            <!-- Day 1: 25 SEP -->
+            <div class="day-card activity-card rounded-2xl shadow-xl p-8 cursor-pointer" onclick="toggleNotes(this, event)">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-6">
+                        <div class="activity-day text-white px-6 py-3 rounded-xl font-bold text-lg shadow-lg">
+                            25 SEP
+                        </div>
+                        <div>
+                            <input type="text" class="text-xl font-bold text-gray-800 editable-field w-full" value="San José - Aankomst" placeholder="Dag titel">
+                            <input type="text" class="text-gray-600 editable-field w-full mt-2" value="Eerste indrukken van Costa Rica" placeholder="Beschrijving">
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="icon-badge bg-green-100 text-green-600">🏛️</div>
+                        <div class="icon-badge bg-yellow-100 text-yellow-600">🛍️</div>
+                        <div class="icon-badge bg-green-100 text-green-600 cursor-pointer hover:bg-green-200" onclick="changeDayType(this, event)" title="Klik om dagtype te wijzigen">🐆</div>
+                    </div>
+                </div>
+                <div class="notes-section mt-6 p-6 bg-gradient-to-r from-green-50 to-blue-50 rounded-xl border border-green-200">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🎯 Activiteiten:
+                            </h4>
+                            <div class="space-y-2">
+                                <input type="text" class="editable-field w-full" value="• Mercado Central bezoeken" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Museo del Oro (Goudmuseum)" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Korte sightseeing door de hoofdstad" placeholder="• Activiteit">
+                                <button class="text-green-600 text-sm hover:text-green-800 font-medium" onclick="addActivity(this, event)">+ Activiteit toevoegen</button>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🏨 Accommodatie & Kosten:
+                            </h4>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Accommodatie:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="Hotel naam" oninput="savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Kosten:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="€ 150" oninput="updateTotalCosts(); savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Notities:</label>
+                                    <textarea class="editable-field w-full" placeholder="Extra notities voor deze dag..." oninput="savePlanningData()"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 2: 26 SEP -->
+            <div class="day-card travel-card rounded-2xl shadow-xl p-8 cursor-pointer" onclick="toggleNotes(this, event)">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-6">
+                        <div class="travel-day text-white px-6 py-3 rounded-xl font-bold text-lg shadow-lg">
+                            26 SEP
+                        </div>
+                        <div>
+                            <input type="text" class="text-xl font-bold text-gray-800 editable-field w-full" value="Reisdag naar Tortuguero" placeholder="Dag titel">
+                            <input type="text" class="text-gray-600 editable-field w-full mt-2" value="Boot + auto combinatie" placeholder="Beschrijving">
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="icon-badge bg-blue-100 text-blue-600">🚗</div>
+                        <div class="icon-badge bg-blue-100 text-blue-600">🚤</div>
+                        <div class="icon-badge bg-blue-100 text-blue-600 cursor-pointer hover:bg-blue-200" onclick="changeDayType(this, event)" title="Klik om dagtype te wijzigen">🦜</div>
+                    </div>
+                </div>
+                <div class="notes-section mt-6 p-6 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-xl border border-blue-200">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🎯 Activiteiten:
+                            </h4>
+                            <div class="space-y-2">
+                                <input type="text" class="editable-field w-full" value="• Vroege start vanuit San José" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Auto naar haven, dan boot naar Tortuguero" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Inchecken bij accommodatie" placeholder="• Activiteit">
+                                <button class="text-blue-600 text-sm hover:text-blue-800 font-medium" onclick="addActivity(this, event)">+ Activiteit toevoegen</button>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🏨 Accommodatie & Kosten:
+                            </h4>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Accommodatie:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="Hotel naam" oninput="savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Kosten:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="€ 150" oninput="updateTotalCosts(); savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Notities:</label>
+                                    <textarea class="editable-field w-full" placeholder="Extra notities voor deze dag..." oninput="savePlanningData()"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 3: 27 SEP -->
+            <div class="day-card activity-card rounded-2xl shadow-xl p-8 cursor-pointer" onclick="toggleNotes(this, event)">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-6">
+                        <div class="activity-day text-white px-6 py-3 rounded-xl font-bold text-lg shadow-lg">
+                            27 SEP
+                        </div>
+                        <div>
+                            <input type="text" class="text-xl font-bold text-gray-800 editable-field w-full" value="Tortuguero - Natuur dag" placeholder="Dag titel">
+                            <input type="text" class="text-gray-600 editable-field w-full mt-2" value="Boottocht en wildlife spotting" placeholder="Beschrijving">
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="icon-badge bg-green-100 text-green-600">🐢</div>
+                        <div class="icon-badge bg-blue-100 text-blue-600">🚤</div>
+                        <div class="icon-badge bg-green-100 text-green-600 cursor-pointer hover:bg-green-200" onclick="changeDayType(this, event)" title="Klik om dagtype te wijzigen">🐆</div>
+                    </div>
+                </div>
+                <div class="notes-section mt-6 p-6 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-200">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🎯 Activiteiten:
+                            </h4>
+                            <div class="space-y-2">
+                                <input type="text" class="editable-field w-full" value="• Boottocht door de kanalen" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Wildlife spotting (schildpadden, vogels, luiaards)" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Wandeling door het regenwoud" placeholder="• Activiteit">
+                                <button class="text-green-600 text-sm hover:text-green-800 font-medium" onclick="addActivity(this, event)">+ Activiteit toevoegen</button>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🏨 Accommodatie & Kosten:
+                            </h4>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Accommodatie:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="Hotel naam" oninput="savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Kosten:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="€ 150" oninput="updateTotalCosts(); savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Notities:</label>
+                                    <textarea class="editable-field w-full" placeholder="Extra notities voor deze dag..." oninput="savePlanningData()"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 4: 28 SEP -->
+            <div class="day-card travel-card rounded-2xl shadow-xl p-8 cursor-pointer" onclick="toggleNotes(this, event)">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-6">
+                        <div class="travel-day text-white px-6 py-3 rounded-xl font-bold text-lg shadow-lg">
+                            28 SEP
+                        </div>
+                        <div>
+                            <input type="text" class="text-xl font-bold text-gray-800 editable-field w-full" value="Reisdag naar Cahuita" placeholder="Dag titel">
+                            <input type="text" class="text-gray-600 editable-field w-full mt-2" value="Auto naar de Caribische kust" placeholder="Beschrijving">
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="icon-badge bg-blue-100 text-blue-600">🚗</div>
+                        <div class="icon-badge bg-cyan-100 text-cyan-600">🏖️</div>
+                        <div class="icon-badge bg-blue-100 text-blue-600 cursor-pointer hover:bg-blue-200" onclick="changeDayType(this, event)" title="Klik om dagtype te wijzigen">🦜</div>
+                    </div>
+                </div>
+                <div class="notes-section mt-6 p-6 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-xl border border-blue-200">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🎯 Activiteiten:
+                            </h4>
+                            <div class="space-y-2">
+                                <input type="text" class="editable-field w-full" value="• Vertrek uit Tortuguero" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Aankomst Cahuita (Caribische kust)" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Eerste indruk van het strand" placeholder="• Activiteit">
+                                <button class="text-blue-600 text-sm hover:text-blue-800 font-medium" onclick="addActivity(this, event)">+ Activiteit toevoegen</button>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🏨 Accommodatie & Kosten:
+                            </h4>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Accommodatie:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="Hotel naam" oninput="savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Kosten:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="€ 150" oninput="updateTotalCosts(); savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Notities:</label>
+                                    <textarea class="editable-field w-full" placeholder="Extra notities voor deze dag..." oninput="savePlanningData()"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 5: 29 SEP -->
+            <div class="day-card activity-card rounded-2xl shadow-xl p-8 cursor-pointer" onclick="toggleNotes(this, event)">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-6">
+                        <div class="activity-day text-white px-6 py-3 rounded-xl font-bold text-lg shadow-lg">
+                            29 SEP
+                        </div>
+                        <div>
+                            <input type="text" class="text-xl font-bold text-gray-800 editable-field w-full" value="Cahuita Nationaal Park" placeholder="Dag titel">
+                            <input type="text" class="text-gray-600 editable-field w-full mt-2" value="Wandelen en snorkelen" placeholder="Beschrijving">
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="icon-badge bg-green-100 text-green-600">🌊</div>
+                        <div class="icon-badge bg-blue-100 text-blue-600">🤿</div>
+                        <div class="icon-badge bg-green-100 text-green-600 cursor-pointer hover:bg-green-200" onclick="changeDayType(this, event)" title="Klik om dagtype te wijzigen">🐆</div>
+                    </div>
+                </div>
+                <div class="notes-section mt-6 p-6 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-200">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🎯 Activiteiten:
+                            </h4>
+                            <div class="space-y-2">
+                                <input type="text" class="editable-field w-full" value="• Wandeling door Cahuita Nationaal Park" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Snorkelen bij het koraalrif" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Wildlife spotting (apen, luiaards)" placeholder="• Activiteit">
+                                <button class="text-green-600 text-sm hover:text-green-800 font-medium" onclick="addActivity(this, event)">+ Activiteit toevoegen</button>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🏨 Accommodatie & Kosten:
+                            </h4>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Accommodatie:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="Hotel naam" oninput="savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Kosten:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="€ 150" oninput="updateTotalCosts(); savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Notities:</label>
+                                    <textarea class="editable-field w-full" placeholder="Extra notities voor deze dag..." oninput="savePlanningData()"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 6: 30 SEP -->
+            <div class="day-card travel-card rounded-2xl shadow-xl p-8 cursor-pointer" onclick="toggleNotes(this, event)">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-6">
+                        <div class="travel-day text-white px-6 py-3 rounded-xl font-bold text-lg shadow-lg">
+                            30 SEP
+                        </div>
+                        <div>
+                            <input type="text" class="text-xl font-bold text-gray-800 editable-field w-full" value="Reisdag naar Arenal" placeholder="Dag titel">
+                            <input type="text" class="text-gray-600 editable-field w-full mt-2" value="Van kust naar vulkaan" placeholder="Beschrijving">
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="icon-badge bg-blue-100 text-blue-600">🚗</div>
+                        <div class="icon-badge bg-red-100 text-red-600">🌋</div>
+                        <div class="icon-badge bg-blue-100 text-blue-600 cursor-pointer hover:bg-blue-200" onclick="changeDayType(this, event)" title="Klik om dagtype te wijzigen">🦜</div>
+                    </div>
+                </div>
+                <div class="notes-section mt-6 p-6 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-xl border border-blue-200">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🎯 Activiteiten:
+                            </h4>
+                            <div class="space-y-2">
+                                <input type="text" class="editable-field w-full" value="• Vertrek uit Cahuita" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Autorit naar Arenal (5-6 uur)" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Aankomst en eerste blik op vulkaan" placeholder="• Activiteit">
+                                <button class="text-blue-600 text-sm hover:text-blue-800 font-medium" onclick="addActivity(this, event)">+ Activiteit toevoegen</button>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🏨 Accommodatie & Kosten:
+                            </h4>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Accommodatie:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="Hotel naam" oninput="savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Kosten:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="€ 150" oninput="updateTotalCosts(); savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Notities:</label>
+                                    <textarea class="editable-field w-full" placeholder="Extra notities voor deze dag..." oninput="savePlanningData()"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 7: 1 OKT -->
+            <div class="day-card activity-card rounded-2xl shadow-xl p-8 cursor-pointer" onclick="toggleNotes(this, event)">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-6">
+                        <div class="activity-day text-white px-6 py-3 rounded-xl font-bold text-lg shadow-lg">
+                            1 OKT
+                        </div>
+                        <div>
+                            <input type="text" class="text-xl font-bold text-gray-800 editable-field w-full" value="Arenal Avontuur" placeholder="Dag titel">
+                            <input type="text" class="text-gray-600 editable-field w-full mt-2" value="Zipline en hanging bridges" placeholder="Beschrijving">
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="icon-badge bg-green-100 text-green-600">🌉</div>
+                        <div class="icon-badge bg-yellow-100 text-yellow-600">🪂</div>
+                        <div class="icon-badge bg-green-100 text-green-600 cursor-pointer hover:bg-green-200" onclick="changeDayType(this, event)" title="Klik om dagtype te wijzigen">🐆</div>
+                    </div>
+                </div>
+                <div class="notes-section mt-6 p-6 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-200">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🎯 Activiteiten:
+                            </h4>
+                            <div class="space-y-2">
+                                <input type="text" class="editable-field w-full" value="• Zipline tour door de boomtoppen" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Hanging bridges wandeling" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Arenal Nationaal Park verkennen" placeholder="• Activiteit">
+                                <button class="text-green-600 text-sm hover:text-green-800 font-medium" onclick="addActivity(this, event)">+ Activiteit toevoegen</button>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🏨 Accommodatie & Kosten:
+                            </h4>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Accommodatie:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="Hotel naam" oninput="savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Kosten:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="€ 150" oninput="updateTotalCosts(); savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Notities:</label>
+                                    <textarea class="editable-field w-full" placeholder="Extra notities voor deze dag..." oninput="savePlanningData()"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 8: 2 OKT -->
+            <div class="day-card relax-card rounded-2xl shadow-xl p-8 cursor-pointer" onclick="toggleNotes(this, event)">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-6">
+                        <div class="relax-day text-white px-6 py-3 rounded-xl font-bold text-lg shadow-lg">
+                            2 OKT
+                        </div>
+                        <div>
+                            <input type="text" class="text-xl font-bold text-gray-800 editable-field w-full" value="Tabacón Hot Springs" placeholder="Dag titel">
+                            <input type="text" class="text-gray-600 editable-field w-full mt-2" value="Ontspanning in warme bronnen" placeholder="Beschrijving">
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="icon-badge bg-orange-100 text-orange-600">♨️</div>
+                        <div class="icon-badge bg-yellow-100 text-yellow-600">🧘</div>
+                        <div class="icon-badge bg-yellow-100 text-yellow-600 cursor-pointer hover:bg-yellow-200" onclick="changeDayType(this, event)" title="Klik om dagtype te wijzigen">🦥</div>
+                    </div>
+                </div>
+                <div class="notes-section mt-6 p-6 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-xl border border-yellow-200">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🎯 Activiteiten:
+                            </h4>
+                            <div class="space-y-2">
+                                <input type="text" class="editable-field w-full" value="• Tabacón Hot Springs bezoeken" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Relaxen in natuurlijke warmwaterbronnen" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Spa behandeling (optioneel)" placeholder="• Activiteit">
+                                <button class="text-yellow-600 text-sm hover:text-yellow-800 font-medium" onclick="addActivity(this, event)">+ Activiteit toevoegen</button>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🏨 Accommodatie & Kosten:
+                            </h4>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Accommodatie:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="Hotel naam" oninput="savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Kosten:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="€ 150" oninput="updateTotalCosts(); savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Notities:</label>
+                                    <textarea class="editable-field w-full" placeholder="Extra notities voor deze dag..." oninput="savePlanningData()"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 9: 3 OKT -->
+            <div class="day-card travel-card rounded-2xl shadow-xl p-8 cursor-pointer" onclick="toggleNotes(this, event)">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-6">
+                        <div class="travel-day text-white px-6 py-3 rounded-xl font-bold text-lg shadow-lg">
+                            3 OKT
+                        </div>
+                        <div>
+                            <input type="text" class="text-xl font-bold text-gray-800 editable-field w-full" value="Reisdag naar Monteverde" placeholder="Dag titel">
+                            <input type="text" class="text-gray-600 editable-field w-full mt-2" value="Van vulkaan naar cloudforest" placeholder="Beschrijving">
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="icon-badge bg-blue-100 text-blue-600">🚗</div>
+                        <div class="icon-badge bg-green-100 text-green-600">☁️</div>
+                        <div class="icon-badge bg-blue-100 text-blue-600 cursor-pointer hover:bg-blue-200" onclick="changeDayType(this, event)" title="Klik om dagtype te wijzigen">🦜</div>
+                    </div>
+                </div>
+                <div class="notes-section mt-6 p-6 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-xl border border-blue-200">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🎯 Activiteiten:
+                            </h4>
+                            <div class="space-y-2">
+                                <input type="text" class="editable-field w-full" value="• Vertrek uit Arenal" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Autorit naar Monteverde (3-4 uur)" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Aankomst in het cloudforest" placeholder="• Activiteit">
+                                <button class="text-blue-600 text-sm hover:text-blue-800 font-medium" onclick="addActivity(this, event)">+ Activiteit toevoegen</button>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🏨 Accommodatie & Kosten:
+                            </h4>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Accommodatie:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="Hotel naam" oninput="savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Kosten:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="€ 150" oninput="updateTotalCosts(); savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Notities:</label>
+                                    <textarea class="editable-field w-full" placeholder="Extra notities voor deze dag..." oninput="savePlanningData()"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 10: 4 OKT -->
+            <div class="day-card activity-card rounded-2xl shadow-xl p-8 cursor-pointer" onclick="toggleNotes(this, event)">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-6">
+                        <div class="activity-day text-white px-6 py-3 rounded-xl font-bold text-lg shadow-lg">
+                            4 OKT
+                        </div>
+                        <div>
+                            <input type="text" class="text-xl font-bold text-gray-800 editable-field w-full" value="Monteverde Cloud Forest" placeholder="Dag titel">
+                            <input type="text" class="text-gray-600 editable-field w-full mt-2" value="Mystiek cloudforest verkennen" placeholder="Beschrijving">
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="icon-badge bg-green-100 text-green-600">🌲</div>
+                        <div class="icon-badge bg-gray-100 text-gray-600">☁️</div>
+                        <div class="icon-badge bg-green-100 text-green-600 cursor-pointer hover:bg-green-200" onclick="changeDayType(this, event)" title="Klik om dagtype te wijzigen">🐆</div>
+                    </div>
+                </div>
+                <div class="notes-section mt-6 p-6 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-200">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🎯 Activiteiten:
+                            </h4>
+                            <div class="space-y-2">
+                                <input type="text" class="editable-field w-full" value="• Monteverde Cloud Forest Reserve" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Guided nature walk" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Quetzal vogel spotten" placeholder="• Activiteit">
+                                <button class="text-green-600 text-sm hover:text-green-800 font-medium" onclick="addActivity(this, event)">+ Activiteit toevoegen</button>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🏨 Accommodatie & Kosten:
+                            </h4>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Accommodatie:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="Hotel naam" oninput="savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Kosten:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="€ 150" oninput="updateTotalCosts(); savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Notities:</label>
+                                    <textarea class="editable-field w-full" placeholder="Extra notities voor deze dag..." oninput="savePlanningData()"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 11: 5 OKT -->
+            <div class="day-card travel-card rounded-2xl shadow-xl p-8 cursor-pointer" onclick="toggleNotes(this, event)">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-6">
+                        <div class="travel-day text-white px-6 py-3 rounded-xl font-bold text-lg shadow-lg">
+                            5 OKT
+                        </div>
+                        <div>
+                            <input type="text" class="text-xl font-bold text-gray-800 editable-field w-full" value="Reisdag naar Manuel Antonio" placeholder="Dag titel">
+                            <input type="text" class="text-gray-600 editable-field w-full mt-2" value="Van bergen naar Pacifische kust" placeholder="Beschrijving">
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="icon-badge bg-blue-100 text-blue-600">🚗</div>
+                        <div class="icon-badge bg-cyan-100 text-cyan-600">🌊</div>
+                        <div class="icon-badge bg-blue-100 text-blue-600 cursor-pointer hover:bg-blue-200" onclick="changeDayType(this, event)" title="Klik om dagtype te wijzigen">🦜</div>
+                    </div>
+                </div>
+                <div class="notes-section mt-6 p-6 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-xl border border-blue-200">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🎯 Activiteiten:
+                            </h4>
+                            <div class="space-y-2">
+                                <input type="text" class="editable-field w-full" value="• Vertrek uit Monteverde" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Autorit naar Manuel Antonio (4-5 uur)" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Aankomst aan de Pacifische kust" placeholder="• Activiteit">
+                                <button class="text-blue-600 text-sm hover:text-blue-800 font-medium" onclick="addActivity(this, event)">+ Activiteit toevoegen</button>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🏨 Accommodatie & Kosten:
+                            </h4>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Accommodatie:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="Hotel naam" oninput="savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Kosten:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="€ 150" oninput="updateTotalCosts(); savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Notities:</label>
+                                    <textarea class="editable-field w-full" placeholder="Extra notities voor deze dag..." oninput="savePlanningData()"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 12: 6 OKT -->
+            <div class="day-card activity-card rounded-2xl shadow-xl p-8 cursor-pointer" onclick="toggleNotes(this, event)">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-6">
+                        <div class="activity-day text-white px-6 py-3 rounded-xl font-bold text-lg shadow-lg">
+                            6 OKT
+                        </div>
+                        <div>
+                            <input type="text" class="text-xl font-bold text-gray-800 editable-field w-full" value="Manuel Antonio Nationaal Park" placeholder="Dag titel">
+                            <input type="text" class="text-gray-600 editable-field w-full mt-2" value="Strand en wildlife combinatie" placeholder="Beschrijving">
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="icon-badge bg-green-100 text-green-600">🐒</div>
+                        <div class="icon-badge bg-cyan-100 text-cyan-600">🏖️</div>
+                        <div class="icon-badge bg-green-100 text-green-600 cursor-pointer hover:bg-green-200" onclick="changeDayType(this, event)" title="Klik om dagtype te wijzigen">🐆</div>
+                    </div>
+                </div>
+                <div class="notes-section mt-6 p-6 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-200">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🎯 Activiteiten:
+                            </h4>
+                            <div class="space-y-2">
+                                <input type="text" class="editable-field w-full" value="• Manuel Antonio Nationaal Park verkennen" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Apen spotten (kapucijner, brulapen)" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Relaxen op het strand" placeholder="• Activiteit">
+                                <button class="text-green-600 text-sm hover:text-green-800 font-medium" onclick="addActivity(this, event)">+ Activiteit toevoegen</button>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🏨 Accommodatie & Kosten:
+                            </h4>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Accommodatie:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="Hotel naam" oninput="savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Kosten:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="€ 150" oninput="updateTotalCosts(); savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Notities:</label>
+                                    <textarea class="editable-field w-full" placeholder="Extra notities voor deze dag..." oninput="savePlanningData()"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 13: 7 OKT -->
+            <div class="day-card relax-card rounded-2xl shadow-xl p-8 cursor-pointer" onclick="toggleNotes(this, event)">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-6">
+                        <div class="relax-day text-white px-6 py-3 rounded-xl font-bold text-lg shadow-lg">
+                            7 OKT
+                        </div>
+                        <div>
+                            <input type="text" class="text-xl font-bold text-gray-800 editable-field w-full" value="Stranddag Manuel Antonio" placeholder="Dag titel">
+                            <input type="text" class="text-gray-600 editable-field w-full mt-2" value="Ontspanning aan de Pacifische kust" placeholder="Beschrijving">
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="icon-badge bg-cyan-100 text-cyan-600">🏖️</div>
+                        <div class="icon-badge bg-orange-100 text-orange-600">☀️</div>
+                        <div class="icon-badge bg-yellow-100 text-yellow-600 cursor-pointer hover:bg-yellow-200" onclick="changeDayType(this, event)" title="Klik om dagtype te wijzigen">🦥</div>
+                    </div>
+                </div>
+                <div class="notes-section mt-6 p-6 bg-gradient-to-r from-yellow-50 to-orange-50 rounded-xl border border-yellow-200">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🎯 Activiteiten:
+                            </h4>
+                            <div class="space-y-2">
+                                <input type="text" class="editable-field w-full" value="• Relaxen op Playa Manuel Antonio" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Zwemmen in de Pacifische Oceaan" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Zonsondergang kijken" placeholder="• Activiteit">
+                                <button class="text-yellow-600 text-sm hover:text-yellow-800 font-medium" onclick="addActivity(this, event)">+ Activiteit toevoegen</button>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🏨 Accommodatie & Kosten:
+                            </h4>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Accommodatie:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="Hotel naam" oninput="savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Kosten:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="€ 150" oninput="updateTotalCosts(); savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Notities:</label>
+                                    <textarea class="editable-field w-full" placeholder="Extra notities voor deze dag..." oninput="savePlanningData()"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 14: 8 OKT -->
+            <div class="day-card travel-card rounded-2xl shadow-xl p-8 cursor-pointer" onclick="toggleNotes(this, event)">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-6">
+                        <div class="travel-day text-white px-6 py-3 rounded-xl font-bold text-lg shadow-lg">
+                            8 OKT
+                        </div>
+                        <div>
+                            <input type="text" class="text-xl font-bold text-gray-800 editable-field w-full" value="Reisdag naar San José" placeholder="Dag titel">
+                            <input type="text" class="text-gray-600 editable-field w-full mt-2" value="Terug naar de hoofdstad" placeholder="Beschrijving">
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="icon-badge bg-blue-100 text-blue-600">🚗</div>
+                        <div class="icon-badge bg-gray-100 text-gray-600">🏙️</div>
+                        <div class="icon-badge bg-blue-100 text-blue-600 cursor-pointer hover:bg-blue-200" onclick="changeDayType(this, event)" title="Klik om dagtype te wijzigen">🦜</div>
+                    </div>
+                </div>
+                <div class="notes-section mt-6 p-6 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-xl border border-blue-200">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🎯 Activiteiten:
+                            </h4>
+                            <div class="space-y-2">
+                                <input type="text" class="editable-field w-full" value="• Vertrek uit Manuel Antonio" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Autorit naar San José (3 uur)" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Laatste avond in Costa Rica" placeholder="• Activiteit">
+                                <button class="text-blue-600 text-sm hover:text-blue-800 font-medium" onclick="addActivity(this, event)">+ Activiteit toevoegen</button>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🏨 Accommodatie & Kosten:
+                            </h4>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Accommodatie:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="Hotel naam" oninput="savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Kosten:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="€ 150" oninput="updateTotalCosts(); savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Notities:</label>
+                                    <textarea class="editable-field w-full" placeholder="Extra notities voor deze dag..." oninput="savePlanningData()"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 15: 9 OKT -->
+            <div class="day-card activity-card rounded-2xl shadow-xl p-8 cursor-pointer" onclick="toggleNotes(this, event)">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-6">
+                        <div class="activity-day text-white px-6 py-3 rounded-xl font-bold text-lg shadow-lg">
+                            9 OKT
+                        </div>
+                        <div>
+                            <input type="text" class="text-xl font-bold text-gray-800 editable-field w-full" value="Laatste dag San José" placeholder="Dag titel">
+                            <input type="text" class="text-gray-600 editable-field w-full mt-2" value="Souvenirs en laatste indrukken" placeholder="Beschrijving">
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="icon-badge bg-yellow-100 text-yellow-600">🛍️</div>
+                        <div class="icon-badge bg-green-100 text-green-600">☕</div>
+                        <div class="icon-badge bg-green-100 text-green-600 cursor-pointer hover:bg-green-200" onclick="changeDayType(this, event)" title="Klik om dagtype te wijzigen">🐆</div>
+                    </div>
+                </div>
+                <div class="notes-section mt-6 p-6 bg-gradient-to-r from-green-50 to-emerald-50 rounded-xl border border-green-200">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🎯 Activiteiten:
+                            </h4>
+                            <div class="space-y-2">
+                                <input type="text" class="editable-field w-full" value="• Souvenirs kopen in San José" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Costa Ricaanse koffie proeven" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Laatste wandeling door de stad" placeholder="• Activiteit">
+                                <button class="text-green-600 text-sm hover:text-green-800 font-medium" onclick="addActivity(this, event)">+ Activiteit toevoegen</button>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🏨 Accommodatie & Kosten:
+                            </h4>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Accommodatie:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="Hotel naam" oninput="savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Kosten:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="€ 150" oninput="updateTotalCosts(); savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Notities:</label>
+                                    <textarea class="editable-field w-full" placeholder="Extra notities voor deze dag..." oninput="savePlanningData()"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Day 16: 10 OKT -->
+            <div class="day-card travel-card rounded-2xl shadow-xl p-8 cursor-pointer" onclick="toggleNotes(this, event)">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-6">
+                        <div class="travel-day text-white px-6 py-3 rounded-xl font-bold text-lg shadow-lg">
+                            10 OKT
+                        </div>
+                        <div>
+                            <input type="text" class="text-xl font-bold text-gray-800 editable-field w-full" value="Vertrek naar Nederland" placeholder="Dag titel">
+                            <input type="text" class="text-gray-600 editable-field w-full mt-2" value="Adiós Costa Rica! 🇨🇷" placeholder="Beschrijving">
+                        </div>
+                    </div>
+                    <div class="flex gap-3">
+                        <div class="icon-badge bg-blue-100 text-blue-600">✈️</div>
+                        <div class="icon-badge bg-red-100 text-red-600">👋</div>
+                        <div class="icon-badge bg-blue-100 text-blue-600 cursor-pointer hover:bg-blue-200" onclick="changeDayType(this, event)" title="Klik om dagtype te wijzigen">🦜</div>
+                    </div>
+                </div>
+                <div class="notes-section mt-6 p-6 bg-gradient-to-r from-blue-50 to-cyan-50 rounded-xl border border-blue-200">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🎯 Activiteiten:
+                            </h4>
+                            <div class="space-y-2">
+                                <input type="text" class="editable-field w-full" value="• Check-out hotel" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Vertrek naar luchthaven" placeholder="• Activiteit">
+                                <input type="text" class="editable-field w-full" value="• Vlucht naar Nederland" placeholder="• Activiteit">
+                                <button class="text-blue-600 text-sm hover:text-blue-800 font-medium" onclick="addActivity(this, event)">+ Activiteit toevoegen</button>
+                            </div>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-gray-800 mb-3 flex items-center gap-2">
+                                🏨 Accommodatie & Kosten:
+                            </h4>
+                            <div class="space-y-3">
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Accommodatie:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="Vliegtuig ✈️" oninput="savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Kosten:</label>
+                                    <input type="text" class="editable-field w-full" placeholder="€ 150" oninput="updateTotalCosts(); savePlanningData()">
+                                </div>
+                                <div class="bg-white p-3 rounded-lg border border-gray-200">
+                                    <label class="text-sm font-medium text-gray-700 mb-1 block">Notities:</label>
+                                    <textarea class="editable-field w-full" placeholder="Pura Vida! Tot ziens Costa Rica! 🇨🇷🦥" oninput="savePlanningData()"></textarea>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Summary Stats -->
+        <div class="mt-16 grid grid-cols-1 md:grid-cols-5 gap-6">
+            <div class="stats-card rounded-2xl p-8 text-center shadow-xl">
+                <div class="text-4xl font-bold text-green-600 mb-2">16</div>
+                <div class="text-sm text-gray-600 font-medium">Dagen totaal</div>
+                <div class="text-2xl mt-2">🦥</div>
+            </div>
+            <div class="stats-card rounded-2xl p-8 text-center shadow-xl">
+                <div class="text-4xl font-bold text-green-600 mb-2" id="activityDays">8</div>
+                <div class="text-sm text-gray-600 font-medium">Activiteit dagen</div>
+                <div class="text-2xl mt-2">🐆</div>
+            </div>
+            <div class="stats-card rounded-2xl p-8 text-center shadow-xl">
+                <div class="text-4xl font-bold text-blue-600 mb-2" id="travelDays">6</div>
+                <div class="text-sm text-gray-600 font-medium">Reisdagen</div>
+                <div class="text-2xl mt-2">🦜</div>
+            </div>
+            <div class="stats-card rounded-2xl p-8 text-center shadow-xl">
+                <div class="text-4xl font-bold text-yellow-600 mb-2" id="relaxDays">2</div>
+                <div class="text-sm text-gray-600 font-medium">Relax dagen</div>
+                <div class="text-2xl mt-2">🐢</div>
+            </div>
+            <div class="stats-card rounded-2xl p-8 text-center shadow-xl">
+                <div class="text-4xl font-bold text-purple-600 mb-2" id="totalCosts">€ 0</div>
+                <div class="text-sm text-gray-600 font-medium">Totale kosten</div>
+                <div class="text-2xl mt-2">💰</div>
+            </div>
+        </div>
+
+        <!-- Export/Import Controls -->
+        <div class="mt-12 text-center">
+            <div class="bg-white bg-opacity-90 rounded-2xl p-6 shadow-lg">
+                <h3 class="text-lg font-bold text-gray-800 mb-4">📤 Planning delen & opslaan</h3>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <button onclick="exportPlanning()" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-3 rounded-xl font-medium shadow-lg transition-all duration-300 transform hover:scale-105">
+                        📤 Planning exporteren
+                    </button>
+                    <button onclick="importPlanning()" class="bg-green-600 hover:bg-green-700 text-white px-6 py-3 rounded-xl font-medium shadow-lg transition-all duration-300 transform hover:scale-105">
+                        📥 Planning importeren
+                    </button>
+                    <button onclick="resetPlanning()" class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-xl font-medium shadow-lg transition-all duration-300 transform hover:scale-105">
+                        🔄 Planning resetten
+                    </button>
+                </div>
+                <p class="text-sm text-gray-600 mt-3">💾 Je wijzigingen worden automatisch opgeslagen in je browser</p>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="mt-8 text-center">
+            <div class="bg-white bg-opacity-90 rounded-2xl p-6 shadow-lg">
+                <p class="text-gray-600 font-medium">🌟 Klik op elke dag voor details • Alle velden zijn bewerkbaar • Pura Vida! 🇨🇷</p>
+                <div class="flex justify-center gap-4 mt-4 text-2xl">
+                    <span>🦥</span><span>🐆</span><span>🦜</span><span>🐢</span><span>🌿</span><span>🍃</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Local Storage Functions
+        function savePlanningData() {
+            const planningData = {
+                timeline: document.getElementById('timeline').innerHTML,
+                inputs: {},
+                timestamp: new Date().toISOString()
+            };
+            
+            // Save all input values with unique identifiers
+            document.querySelectorAll('input, textarea').forEach((input, index) => {
+                const parent = input.closest('.day-card');
+                const dayIndex = parent ? Array.from(parent.parentNode.children).indexOf(parent) : -1;
+                const key = `${dayIndex}-${index}-${input.placeholder || input.className}`;
+                planningData.inputs[key] = input.value;
+            });
+            
+            localStorage.setItem('costaRicaPlanning', JSON.stringify(planningData));
+        }
+
+        function loadPlanningData() {
+            const saved = localStorage.getItem('costaRicaPlanning');
+            if (saved) {
+                try {
+                    const data = JSON.parse(saved);
+                    
+                    // If we have a saved timeline, restore it
+                    if (data.timeline) {
+                        document.getElementById('timeline').innerHTML = data.timeline;
+                    }
+                    
+                    // Restore input values with improved matching
+                    setTimeout(() => {
+                        document.querySelectorAll('input, textarea').forEach((input, index) => {
+                            const parent = input.closest('.day-card');
+                            const dayIndex = parent ? Array.from(parent.parentNode.children).indexOf(parent) : -1;
+                            const key = `${dayIndex}-${index}-${input.placeholder || input.className}`;
+                            
+                            if (data.inputs && data.inputs[key] !== undefined) {
+                                input.value = data.inputs[key];
+                            }
+                        });
+                        
+                        updateTotalCosts();
+                        updateStats();
+                    }, 100);
+                    
+                    console.log('Planning geladen van:', data.timestamp);
+                } catch (e) {
+                    console.log('Kon opgeslagen planning niet laden');
+                }
+            }
+        }
+
+        function exportPlanning() {
+            const planningData = {
+                timeline: document.getElementById('timeline').innerHTML,
+                inputs: {},
+                exportDate: new Date().toLocaleDateString('nl-NL'),
+                title: 'Costa Rica Reisschema 2025',
+                version: '2.0'
+            };
+            
+            // Export all input values with unique identifiers
+            document.querySelectorAll('input, textarea').forEach((input, index) => {
+                const parent = input.closest('.day-card');
+                const dayIndex = parent ? Array.from(parent.parentNode.children).indexOf(parent) : -1;
+                const key = `${dayIndex}-${index}-${input.placeholder || input.className}`;
+                planningData.inputs[key] = input.value;
+            });
+            
+            const dataStr = JSON.stringify(planningData, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(dataBlob);
+            link.download = 'costa-rica-planning.json';
+            link.click();
+            
+            alert('📤 Planning geëxporteerd! Je kunt dit bestand delen met anderen.');
+        }
+
+        function importPlanning() {
+            const input = document.createElement('input');
+            input.type = 'file';
+            input.accept = '.json';
+            
+            input.onchange = function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        try {
+                            const data = JSON.parse(e.target.result);
+                            if (data.timeline || data.inputs) {
+                                // Restore timeline if available
+                                if (data.timeline) {
+                                    document.getElementById('timeline').innerHTML = data.timeline;
+                                }
+                                
+                                // Restore input values with improved matching
+                                setTimeout(() => {
+                                    document.querySelectorAll('input, textarea').forEach((input, index) => {
+                                        const parent = input.closest('.day-card');
+                                        const dayIndex = parent ? Array.from(parent.parentNode.children).indexOf(parent) : -1;
+                                        const key = `${dayIndex}-${index}-${input.placeholder || input.className}`;
+                                        
+                                        if (data.inputs && data.inputs[key] !== undefined) {
+                                            input.value = data.inputs[key];
+                                        }
+                                    });
+                                    
+                                    updateTotalCosts();
+                                    updateStats();
+                                    savePlanningData();
+                                }, 100);
+                                
+                                alert('📥 Planning succesvol geïmporteerd!');
+                            } else {
+                                alert('❌ Ongeldig planningsbestand');
+                            }
+                        } catch (error) {
+                            alert('❌ Kon bestand niet lezen');
+                        }
+                    };
+                    reader.readAsText(file);
+                }
+            };
+            
+            input.click();
+        }
+
+        function resetPlanning() {
+            if (confirm('🔄 Weet je zeker dat je de planning wilt resetten? Alle wijzigingen gaan verloren.')) {
+                localStorage.removeItem('costaRicaPlanning');
+                location.reload();
+            }
+        }
+
+        function toggleNotes(element, event) {
+            // Don't toggle if clicking on input fields, buttons, or other interactive elements
+            if (event && (
+                event.target.tagName === 'INPUT' || 
+                event.target.tagName === 'TEXTAREA' || 
+                event.target.tagName === 'BUTTON' ||
+                event.target.tagName === 'LABEL' ||
+                event.target.closest('input') ||
+                event.target.closest('textarea') ||
+                event.target.closest('button') ||
+                event.target.closest('.editable-field') ||
+                event.target.closest('.icon-badge')
+            )) {
+                return;
+            }
+            
+            const notesSection = element.querySelector('.notes-section');
+            notesSection.classList.toggle('expanded');
+            
+            if (notesSection.classList.contains('expanded')) {
+                element.style.backgroundColor = 'rgba(255, 255, 255, 0.98)';
+                element.style.transform = 'translateY(-4px)';
+            } else {
+                element.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+                element.style.transform = 'translateY(0)';
+            }
+        }
+
+        function updateTotalCosts() {
+            let total = 0;
+            const costInputs = document.querySelectorAll('input[placeholder="€ 150"]');
+            
+            costInputs.forEach(input => {
+                const text = input.value;
+                // Extract numbers from text (supports formats like €150, 150, €150.50, etc.)
+                const matches = text.match(/\d+(?:\.\d{2})?/g);
+                if (matches) {
+                    matches.forEach(match => {
+                        total += parseFloat(match);
+                    });
+                }
+            });
+            
+            const totalElement = document.getElementById('totalCosts');
+            if (totalElement) {
+                totalElement.textContent = total > 0 ? `€ ${total.toFixed(0)}` : '€ 0';
+            }
+        }
+
+        function updateStats() {
+            const activityCards = document.querySelectorAll('.activity-card').length;
+            const travelCards = document.querySelectorAll('.travel-card').length;
+            const relaxCards = document.querySelectorAll('.relax-card').length;
+            
+            const activityElement = document.getElementById('activityDays');
+            const travelElement = document.getElementById('travelDays');
+            const relaxElement = document.getElementById('relaxDays');
+            
+            if (activityElement) activityElement.textContent = activityCards;
+            if (travelElement) travelElement.textContent = travelCards;
+            if (relaxElement) relaxElement.textContent = relaxCards;
+        }
+
+        function changeDayType(element, event) {
+            event.stopPropagation();
+            
+            const dayCard = element.closest('.day-card');
+            const dateElement = dayCard.querySelector('.travel-day, .activity-day, .relax-day');
+            const notesSection = dayCard.querySelector('.notes-section');
+            const addButton = dayCard.querySelector('button[onclick*="addActivity"]');
+            
+            const currentType = dayCard.classList.contains('travel-card') ? 'travel' : 
+                              dayCard.classList.contains('relax-card') ? 'relax' : 'activity';
+            
+            const newType = prompt('Kies dagtype:\n1 = Reisdag 🦜\n2 = Activiteit 🐆\n3 = Relax 🦥\n\nVoer 1, 2 of 3 in:', 
+                                 currentType === 'travel' ? '1' : currentType === 'activity' ? '2' : '3');
+            
+            if (newType === '1' || newType === '2' || newType === '3') {
+                // Remove old classes
+                dayCard.classList.remove('travel-card', 'activity-card', 'relax-card');
+                dateElement.classList.remove('travel-day', 'activity-day', 'relax-day');
+                notesSection.classList.remove('from-blue-50', 'to-cyan-50', 'border-blue-200',
+                                            'from-green-50', 'to-emerald-50', 'border-green-200',
+                                            'from-yellow-50', 'to-orange-50', 'border-yellow-200');
+                
+                // Add new classes based on selection
+                if (newType === '1') { // Travel
+                    dayCard.classList.add('travel-card');
+                    dateElement.classList.add('travel-day');
+                    notesSection.classList.add('from-blue-50', 'to-cyan-50', 'border-blue-200');
+                    element.innerHTML = '🦜';
+                    if (addButton) {
+                        addButton.className = 'text-blue-600 hover:text-blue-800 text-sm font-medium';
+                    }
+                } else if (newType === '2') { // Activity
+                    dayCard.classList.add('activity-card');
+                    dateElement.classList.add('activity-day');
+                    notesSection.classList.add('from-green-50', 'to-emerald-50', 'border-green-200');
+                    element.innerHTML = '🐆';
+                    if (addButton) {
+                        addButton.className = 'text-green-600 hover:text-green-800 text-sm font-medium';
+                    }
+                } else { // Relax
+                    dayCard.classList.add('relax-card');
+                    dateElement.classList.add('relax-day');
+                    notesSection.classList.add('from-yellow-50', 'to-orange-50', 'border-yellow-200');
+                    element.innerHTML = '🦥';
+                    if (addButton) {
+                        addButton.className = 'text-yellow-600 hover:text-yellow-800 text-sm font-medium';
+                    }
+                }
+                
+                // Update stats and save changes
+                updateStats();
+                savePlanningData();
+            }
+        }
+
+        function addActivity(button, event) {
+            event.stopPropagation();
+            
+            const newInput = document.createElement('input');
+            newInput.type = 'text';
+            newInput.className = 'editable-field w-full';
+            newInput.placeholder = '• Nieuwe activiteit';
+            newInput.oninput = function() { savePlanningData(); };
+            
+            button.parentNode.insertBefore(newInput, button);
+            newInput.focus();
+            
+            // Save changes
+            savePlanningData();
+        }
+
+        // Add some interactive hover effects and event listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Load saved data
+            loadPlanningData();
+            
+            // Add hover effects to existing cards
+            addHoverEffects();
+            
+            // Add event listeners to all inputs for auto-save
+            addInputListeners();
+            
+            // Update initial stats
+            updateStats();
+        });
+
+        function addHoverEffects() {
+            const cards = document.querySelectorAll('.day-card');
+            
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-4px)';
+                    this.style.boxShadow = '0 20px 40px rgba(0,0,0,0.15)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    if (!this.querySelector('.notes-section').classList.contains('expanded')) {
+                        this.style.transform = 'translateY(0)';
+                        this.style.boxShadow = '0 10px 25px rgba(0,0,0,0.1)';
+                    }
+                });
+            });
+        }
+
+        function addInputListeners() {
+            document.querySelectorAll('input, textarea').forEach(input => {
+                if (!input.hasAttribute('data-listener-added')) {
+                    input.addEventListener('input', function() {
+                        if (this.placeholder && this.placeholder.includes('€')) {
+                            updateTotalCosts();
+                        }
+                        savePlanningData();
+                    });
+                    input.setAttribute('data-listener-added', 'true');
+                }
+            });
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'972214f5745cfea6',t:'MTc1NTY5NDkxMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script>
+<!-- Realtime sync via Firebase (drop-in) -->
+<script type="module">
+// --- Firebase Realtime sync for Costa Rica planner ---
+
+// 1) Import SDK modules from CDN
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { 
+  getFirestore, doc, onSnapshot, setDoc, getDoc, 
+  enableIndexedDbPersistence 
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+// 2) Replace with your own Firebase config (from Firebase Console > Project settings > Your apps)
+const firebaseConfig = {
+  apiKey: "PASTE_YOUR_API_KEY",
+  authDomain: "PASTE_YOUR_PROJECT_ID.firebaseapp.com",
+  projectId: "PASTE_YOUR_PROJECT_ID",
+  storageBucket: "PASTE_YOUR_PROJECT_ID.appspot.com",
+  messagingSenderId: "PASTE_YOUR_SENDER_ID",
+  appId: "PASTE_YOUR_APP_ID"
+};
+
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const auth = getAuth(app);
+
+// Enable offline persistence (best-effort)
+enableIndexedDbPersistence(db).catch(() => {/* ignore if in private mode / multiple tabs */});
+
+// Determine a shared doc ID (you can pass ?doc=mytrip in the URL to create a different shared file)
+const url = new URL(window.location.href);
+const docId = url.searchParams.get("doc") || "costa-rica-2025";
+const planningRef = doc(db, "planningen", docId);
+
+// Tiny status badge
+(function(){
+  const bar = document.createElement("div");
+  bar.id = "firebaseStatus";
+  bar.style.position="fixed";
+  bar.style.bottom="12px";
+  bar.style.right="12px";
+  bar.style.zIndex="9999";
+  bar.style.fontFamily="ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial";
+  bar.style.fontSize="12px";
+  bar.style.padding="6px 10px";
+  bar.style.borderRadius="9999px";
+  bar.style.background="#EEF2FF";
+  bar.style.color="#3730A3";
+  bar.style.boxShadow="0 2px 8px rgba(0,0,0,0.1)";
+  bar.textContent = "Offline (nog niet verbonden)";
+  document.addEventListener("DOMContentLoaded", () => document.body.appendChild(bar));
+})();
+function setStatus(text){ const el = document.getElementById("firebaseStatus"); if (el) el.textContent = text; }
+
+let isApplyingRemote = false;
+let debounceTimer = null;
+
+// Wrap the existing save function to also push to Firestore
+const originalSave = window.savePlanningData;
+window.savePlanningData = function(...args){
+  if (originalSave) originalSave.apply(this, args);
+
+  // Debounce network writes to avoid flooding
+  clearTimeout(debounceTimer);
+  debounceTimer = setTimeout(async () => {
+    try {
+      const raw = localStorage.getItem('costaRicaPlanning') || "{}";
+      const data = JSON.parse(raw);
+      data._updatedAt = Date.now();
+      data._by = (auth.currentUser && auth.currentUser.uid) || "anon";
+      await setDoc(planningRef, data, { merge: false });
+      setStatus("Gesynchroniseerd ✓");
+    } catch (e) {
+      console.error("Firestore write failed", e);
+      setStatus("Sync fout");
+    }
+  }, 500);
+};
+
+// Sign in anonymously and start syncing
+signInAnonymously(auth).catch(console.error);
+
+onAuthStateChanged(auth, async () => {
+  setStatus("Verbonden als gast");
+  // Ensure the shared doc exists; if not, seed with local data or current DOM
+  const snap = await getDoc(planningRef);
+  if (!snap.exists()){
+    const raw = localStorage.getItem('costaRicaPlanning');
+    const initial = raw ? JSON.parse(raw) : {
+      timeline: document.getElementById('timeline')?.innerHTML || "",
+      inputs: {},
+      timestamp: new Date().toISOString()
+    };
+    await setDoc(planningRef, initial, { merge: false });
+  }
+
+  // Listen for remote changes and apply them to the UI via your existing loader
+  onSnapshot(planningRef, (docSnap) => {
+    if (!docSnap.exists()) return;
+    const data = docSnap.data();
+    if (isApplyingRemote) return;
+    isApplyingRemote = true;
+    try {
+      localStorage.setItem('costaRicaPlanning', JSON.stringify(data));
+      if (typeof window.loadPlanningData === "function") {
+        window.loadPlanningData();
+        if (typeof window.addInputListeners === "function") window.addInputListeners();
+      } else {
+        // Fallback: at least update the timeline
+        if (data.timeline) {
+          const t = document.getElementById('timeline');
+          if (t) t.innerHTML = data.timeline;
+        }
+      }
+      setStatus("Realtime up-to-date ✓");
+    } finally {
+      setTimeout(() => { isApplyingRemote = false; }, 200);
+    }
+  });
+});
+
+// Update the small note to reflect realtime sync
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll('p.text-sm.text-gray-600').forEach(p => {
+    if (p.textContent.includes('in je browser')) {
+      p.textContent = '💾 Je wijzigingen worden realtime gedeeld via Firebase';
+    }
+  });
+});
+</script>
+</body>
+</html>
